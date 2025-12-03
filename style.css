@@ -1,0 +1,153 @@
+/* ===== GLOBAL STYLES & VARIABLES ===== */
+:root {
+    --brand-color: #F99E1C;   /* Orange, Brand Color */
+    --brand-hover: #e08b15;   /* A slightly darker orange for hover states */
+    --text-dark: #333;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+/* ===== BOOTSTRAP (THEMING) ===== */
+/* This section makes Bootstrap components to use the brand Orange */
+
+/* 1. Solid Buttons (Hero & Form) */
+.btn-primary {
+    background-color: var(--brand-color) !important;
+    border-color: var(--brand-color) !important;
+    color: #fff; /* White text ensures good contrast */
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-hover) !important;
+    border-color: var(--brand-hover) !important;
+}
+
+/* 2. Outline Buttons (Product Cards) */
+.btn-outline-primary {
+    color: var(--brand-color) !important;
+    border-color: var(--brand-color) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--brand-color) !important;
+    border-color: var(--brand-color) !important;
+    color: #fff !important;
+}
+
+/* 3. Text & Icons */
+.text-primary {
+    color: var(--brand-color) !important;
+}
+
+/* 4. Navbar Active Link */
+.navbar-dark .navbar-nav .nav-link.active {
+    color: var(--brand-color) !important;
+}
+
+/* ===== CUSTOM LAYOUT STYLES ===== */
+
+h2.section-title {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+    font-weight: 700;
+}
+
+/* Underline for section titles */
+h2.section-title::after {
+    content: '';
+    position: absolute;
+    width: 60px; /* Short neat underline */
+    height: 4px;
+    background-color: var(--brand-color);
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%); /* Centers the underline */
+    border-radius: 2px;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+   
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('./STORE BACKGROUND.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 85vh; 
+    position: relative;
+}
+
+.hero h1 {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.custom-btn {
+    padding: 12px 35px;
+    border-radius: 50px; /* Pill shape */
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.2s;
+}
+
+.custom-btn:hover {
+    transform: scale(1.05); /* Slight grow effect */
+}
+
+/* ===== PRODUCT SECTION ===== */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eee; /* Subtle border */
+    overflow: hidden;
+}
+
+/* Hover Effect: Lift the card */
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1) !important;
+    border-color: var(--brand-color); /* Highlight border on hover */
+}
+
+.product-card img {
+    height: 220px;
+    object-fit: contain;
+    padding: 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.card-title {
+    font-weight: 700;
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact-info i {
+    font-size: 1.2rem;
+    width: 35px;
+    text-align: center;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    border: 1px solid #ced4da;
+}
+
+.contact-form input:focus, 
+.contact-form textarea:focus {
+    border-color: var(--brand-color); /* Orange border when typing */
+    box-shadow: 0 0 0 0.25rem rgba(249, 158, 28, 0.25); /* Orange glow */
+}
+
+/* ===== RESPONSIVE ADJUSTMENTS ===== */
+@media (max-width: 768px) {
+    .hero {
+        height: 60vh;
+    }
+    
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+}
